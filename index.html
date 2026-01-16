@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Cierre biométrico inteligente</title>
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  color:white;
+  text-align:center;
+}
+.container{
+  max-width:900px;
+  margin:auto;
+  padding:40px;
+}
+img{
+  width:100%;
+  max-width:400px;
+  border-radius:12px;
+  box-shadow:0 0 20px rgba(0,0,0,0.6);
+}
+h1{
+  font-size:2.5em;
+}
+button{
+  margin-top:30px;
+  padding:20px 40px;
+  font-size:1.2em;
+  background:#00ff99;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+}
+button:hover{
+  background:#00cc77;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Cerradura biométrica inteligente</h1>
+  <p>Entrega rápida 24–48 horas 🚀</p>
+  <img src="hero.jpg">
+  <p>Acceso por huella, sin llaves, sin complicaciones.</p>
+  <button onclick="comprar()">Comprar ahora – 19,99€</button>
+</div>
+
+<script>
+function comprar() {
+  fetch("http://localhost:3000/create-checkout-session", {
+    method: "POST"
+  })
+  .then(res => res.json())
+  .then(data => {
+    alert("Servidor conectado correctamente 🎉");
+  })
+  .catch(err => {
+    alert("Error al conectar con el servidor");
+  });
+}
+</script>
+
+</body>
+</html>
